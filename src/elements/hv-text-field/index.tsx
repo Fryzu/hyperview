@@ -87,7 +87,10 @@ const HvTextField = (props: HvComponentProps) => {
   const p = {
     ...createProps(props.element, props.stylesheets, {
       ...props.options,
-      focused: textInputRef.current?.isFocused(),
+      focused:
+        typeof textInputRef.current?.isFocused === 'function'
+          ? textInputRef.current?.isFocused()
+          : false,
     }),
   };
 
